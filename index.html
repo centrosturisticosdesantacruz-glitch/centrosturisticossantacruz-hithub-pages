@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centros Turísticos de la provincia de Santa Cruz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --emerald-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --fire-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-light: #ffffff;
+            --accent-neon: #00ff88;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--primary-gradient);
+            background-attachment: fixed;
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        @keyframes float-particles {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-logo {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg); 
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2), 0 0 30px rgba(58, 206, 90, 0.4); 
+            }
+            50% { 
+                transform: scale(1.1) rotate(5deg); 
+                box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 50px rgba(58, 206, 90, 0.8); 
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes bounce-badge {
+            0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+            50% { transform: translateX(-50%) translateY(-10px) scale(1.05); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(0, 255, 136, 0.3), 0 0 60px rgba(0, 255, 136, 0.2); 
+            }
+            50% { 
+                text-shadow: 0 0 30px rgba(0, 255, 136, 0.8), 0 0 60px rgba(0, 255, 136, 0.6), 0 0 90px rgba(0, 255, 136, 0.4); 
+            }
+        }
+
+        @keyframes rotate-icon {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.15); }
+            50% { transform: rotate(0deg) scale(1.2); }
+            75% { transform: rotate(15deg) scale(1.15); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+
+        @keyframes nav-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes nav-glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3), 0 0 20px rgba(0, 255, 136, 0.2); }
+            50% { box-shadow: 0 6px 30px rgba(0, 255, 136, 0.6), 0 0 40px rgba(0, 255, 136, 0.4); }
+        }
+
+        @keyframes card-entrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9) rotateX(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+            }
+        }
+
+        @keyframes wave-animation {
+            0% { transform: translateX(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        @keyframes rainbow-border {
+            0% { border-color: #ff0080; box-shadow: 0 0 20px #ff0080; }
+            25% { border-color: #00ff88; box-shadow: 0 0 20px #00ff88; }
+            50% { border-color: #00d4ff; box-shadow: 0 0 20px #00d4ff; }
+            75% { border-color: #ffea00; box-shadow: 0 0 20px #ffea00; }
+            100% { border-color: #ff0080; box-shadow: 0 0 20px #ff0080; }
+        }
+
+        @keyframes text-pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float-up-down {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: float-particles 15s infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .particle:nth-child(1) { width: 10px; height: 10px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 15px; height: 15px; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 8px; height: 8px; left: 30%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 12px; height: 12px; left: 40%; animation-delay: 1s; }
+        .particle:nth-child(5) { width: 16px; height: 16px; left: 50%; animation-delay: 3s; }
+        .particle:nth-child(6) { width: 10px; height: 10px; left: 60%; animation-delay: 5s; }
+        .particle:nth-child(7) { width: 13px; height: 13px; left: 70%; animation-delay: 2.5s; }
+        .particle:nth-child(8) { width: 11px; height: 11px; left: 80%; animation-delay: 4.5s; }
+
+        .wave-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 300%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-radius: 50%;
+            animation: wave-animation 25s infinite linear;
+        }
+
+        .wave:nth-child(2) {
+            animation-delay: -8s;
+            opacity: 0.7;
+            animation-duration: 20s;
+        }
+
+        .wave:nth-child(3) {
+            animation-delay: -16s;
+            opacity: 0.5;
+            animation-duration: 30s;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            animation: slideIn 0.8s ease;
+        }
+
+        .institution-logo {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 60px;
+            background: rgba(58, 206, 90, 0.95);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            border: 3px solid var(--accent-neon);
+            animation: pulse-logo 3s infinite, rainbow-border 5s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .institution-logo:hover {
+            transform: scale(1.2) rotate(360deg);
+            transition: transform 0.6s ease;
+        }
+
+        .institution-logo img {
+            width: 40px;
+            height: 50px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .sales-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 15px 40px;
+        }
+
+        .sales-header {
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: float-up-down 4s ease-in-out infinite;
+        }
+
+        .sales-header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--fire-gradient);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            animation: shimmer 3s infinite, text-pop 2s ease-in-out infinite;
+        }
+
+        .sales-header .tagline {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            animation: slideIn 1s ease 0.3s both;
+        }
+
+        .sales-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 2px solid var(--glass-border);
+            border-radius: 25px;
+            padding: clamp(20px, 4vw, 40px);
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: card-entrance 0.8s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sales-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .product-showcase {
+            background: linear-gradient(135deg, rgba(17, 153, 142, 0.15), rgba(56, 239, 125, 0.15));
+            border: 2px solid rgba(56, 239, 125, 0.3);
+            border-radius: 20px;
+            padding: clamp(20px, 4vw, 35px);
+            margin-bottom: 30px;
+            position: relative;
+            animation: rainbow-border 8s infinite;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--fire-gradient);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 2vw, 0.85rem);
+            font-weight: bold;
+            white-space: nowrap;
+            animation: bounce-badge 2s infinite, shimmer 3s infinite;
+            background-size: 200% 200%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .product-icon {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: rotate-icon 4s infinite ease-in-out;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+
+        .product-price {
+            font-size: clamp(3rem, 10vw, 4.5rem);
+            font-weight: bold;
+            color: var(--accent-neon);
+            margin-bottom: 10px;
+            animation: glow-pulse 2s infinite, text-pop 3s ease-in-out infinite;
+        }
+
+        .product-price .currency {
+            font-size: 0.5em;
+            vertical-align: super;
+        }
+
+        .product-tagline {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 20px;
+            animation: slideIn 1s ease 0.5s both;
+        }
+
+        .product-features {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .product-features li {
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            padding-left: 40px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: slideInLeft 0.5s ease both;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .product-features li:nth-child(1) { animation-delay: 0.1s; }
+        .product-features li:nth-child(2) { animation-delay: 0.2s; }
+        .product-features li:nth-child(3) { animation-delay: 0.3s; }
+        .product-features li:nth-child(4) { animation-delay: 0.4s; }
+        .product-features li:nth-child(5) { animation-delay: 0.5s; }
+        .product-features li:nth-child(6) { animation-delay: 0.6s; }
+        .product-features li:nth-child(7) { animation-delay: 0.7s; }
+        .product-features li:nth-child(8) { animation-delay: 0.8s; }
+
+        .product-features li:hover {
+            background: rgba(0, 255, 136, 0.15);
+            border-color: var(--accent-neon);
+            transform: translateX(10px) scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .product-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 12px;
+            color: var(--accent-neon);
+            font-weight: bold;
+            font-size: 1.2em;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .purchase-form {
+            margin-top: 30px;
+        }
+
+        .purchase-form h3 {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            animation: text-pop 2s ease-in-out infinite;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            animation: slideIn 0.6s ease both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 12px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 0 4px rgba(0, 255, 136, 0.3), 0 0 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .payment-section {
+            margin: 25px 0;
+            animation: slideIn 0.8s ease 0.5s both;
+        }
+
+        .payment-section h4 {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            text-align: center;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-method::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .payment-method:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: var(--accent-neon);
+            background: rgba(0, 255, 136, 0.15);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .payment-method input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-neon);
+            position: relative;
+            z-index: 1;
+        }
+
+        .payment-method-icon {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            position: relative;
+            z-index: 1;
+            animation: float-up-down 3s ease-in-out infinite;
+        }
+
+        .payment-method-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .payment-method-desc {
+            font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .payment-details {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .account-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            animation: slideIn 0.6s ease;
+        }
+
+        .account-detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: var(--emerald-gradient);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: clamp(0.75rem, 1.8vw, 0.85rem);
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.5);
+        }
+
+        .total-section {
+            background: var(--primary-gradient);
+            background-size: 200% 200%;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+            animation: gradient-shift 5s ease infinite, slideIn 0.8s ease 0.6s both;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .total-label {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin-bottom: 10px;
+        }
+
+        .total-amount {
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: glow-pulse 2s infinite;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: clamp(16px, 3vw, 20px);
+            background: var(--emerald-gradient);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: gradient-shift 3s ease infinite;
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .buy-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(17, 153, 142, 0.6);
+        }
+
+        .guarantee {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 193, 7, 0.15);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            border-radius: 10px;
+            color: #ffc107;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            animation: slideIn 0.8s ease 0.7s both;
+        }
+
+        .confirmation-message {
+            display: none;
+            background: var(--emerald-gradient);
+            background-size: 200% 200%;
+            color: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(17, 153, 142, 0.4);
+            max-width: 600px;
+            margin: 20px auto;
+            animation: card-entrance 0.8s ease, gradient-shift 5s ease infinite;
+        }
+
+        .confirmation-message h3 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 20px;
+            animation: text-pop 2s ease-in-out infinite;
+        }
+
+        .confirmation-message p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .access-btn {
+            background: white;
+            color: #11998e;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .access-btn:hover {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .content-header {
+            background: var(--primary-gradient);
+            background-size: 200% 200%;
+            padding: clamp(40px, 8vw, 80px) 15px clamp(30px, 6vw, 50px);
+            text-align: center;
+            animation: gradient-shift 8s ease infinite;
+        }
+
+        .content-header h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            background: var(--fire-gradient);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            animation: shimmer 3s infinite, float-up-down 4s ease-in-out infinite;
+        }
+
+        .mobile-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            padding: 15px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            animation: slideIn 1s ease;
+        }
+
+        .mobile-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            flex: none;
+            color: var(--text-light);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            white-space: nowrap;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .nav-item.active {
+            background: var(--emerald-gradient);
+            background-size: 200% 200%;
+            color: white;
+            animation: nav-float 3s ease-in-out infinite, nav-glow 2s ease-in-out infinite, gradient-shift 4s ease infinite;
+            border-color: var(--accent-neon);
+        }
+
+        .mobile-hero {
+            padding: clamp(30px, 6vw, 50px) 15px;
+            text-align: center;
+            background: var(--glass-bg);
+            margin: 15px;
+            border-radius: 20px;
+            animation: card-entrance 0.8s ease;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+        }
+
+        .mobile-hero h2 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: shimmer 3s infinite, text-pop 2s ease-in-out infinite;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 900;
+            background: var(--fire-gradient);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 40px 0 30px;
+            padding: 0 15px;
+            animation: shimmer 3s infinite, float-up-down 4s ease-in-out infinite;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(20px, 4vw, 40px);
+            padding: 20px 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: card-entrance 0.6s ease both;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s ease;
+            z-index: 1;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 40px rgba(0, 255, 136, 0.3);
+            border-color: var(--accent-neon);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .card h1,
+        .card h3 {
+            color: var(--text-light);
+            padding: 15px;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 1.3;
+        }
+
+        .card p {
+            color: rgba(255,255,255,0.85);
+            padding: 0 15px 15px;
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .activities-section {
+            padding: 20px 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .activities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 20px;
+            list-style: none;
+        }
+
+        .activity-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: card-entrance 0.6s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .activity-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .activity-item:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .activity-item:nth-child(1) { animation-delay: 0.1s; }
+        .activity-item:nth-child(2) { animation-delay: 0.2s; }
+        .activity-item:nth-child(3) { animation-delay: 0.3s; }
+        .activity-item:nth-child(4) { animation-delay: 0.4s; }
+        .activity-item:nth-child(5) { animation-delay: 0.5s; }
+        .activity-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .activity-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.3);
+            border-color: var(--accent-neon);
+        }
+
+        .activity-item h4 {
+            color: var(--text-light);
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .activity-item p {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            background: var(--primary-gradient);
+            background-size: 200% 200%;
+            padding: clamp(30px, 6vw, 50px) 15px;
+            text-align: center;
+            margin-top: 40px;
+            animation: gradient-shift 8s ease infinite;
+        }
+
+        footer h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 20px;
+            animation: text-pop 2s ease-in-out infinite;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: float-up-down 3s ease-in-out infinite;
+        }
+
+        .social-icon:nth-child(1) { animation-delay: 0s; }
+        .social-icon:nth-child(2) { animation-delay: 0.5s; }
+        .social-icon:nth-child(3) { animation-delay: 1s; }
+        .social-icon:nth-child(4) { animation-delay: 1.5s; }
+
+        .social-icon:hover {
+            transform: scale(1.3) rotate(360deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .social-icon.whatsapp { background: linear-gradient(135deg, #25D366, #20B15A); }
+        .social-icon.instagram { background: linear-gradient(135deg, #E4405F, #C13584, #833AB4); }
+        .social-icon.facebook { background: linear-gradient(135deg, #1877F2, #42A5F5); }
+        .social-icon.tiktok { background: linear-gradient(135deg, #000000, #333333); }
+
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .payment-methods { grid-template-columns: 1fr; }
+            .product-features { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .sales-page { padding: 60px 10px 20px; }
+            .institution-logo { width: 45px; height: 55px; }
+        }
+
+        @media (min-width: 1200px) {
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="wave-container">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="institution-logo">
+        <img src="csc.jpg" alt="CSC Logo" />
+    </div>
+
+    <div class="page active" id="sales-page">
+        <div class="sales-page">
+            <div class="sales-header">
+                <h1>Guía Turística Santa Cruz</h1>
+                <p class="tagline">Tu pasaporte digital a los mejores destinos de Cajamarca</p>
+            </div>
+
+            <div class="sales-container">
+                <div class="product-showcase">
+                    <div class="product-badge">OFERTA EXCLUSIVA</div>
+                    <div class="product-header">
+                        <div class="product-icon">🗺️</div>
+                        <div class="product-price">
+                            <span class="currency">S/</span>2<span style="font-size: 0.5em;">.00</span>
+                        </div>
+                        <p class="product-tagline">Acceso Premium de por vida</p>
+                    </div>
+                    
+                    <ul class="product-features">
+                        <li>Guías completas de todos los destinos</li>
+                        <li>Mapas interactivos y ubicaciones exactas</li>
+                        <li>Rutas de trekking detalladas</li>
+                        <li>Información histórica y cultural</li>
+                        <li>Recomendaciones de hospedaje</li>
+                        <li>Contactos de guías verificados</li>
+                        <li>Soporte por WhatsApp</li>
+                    </ul>
+                </div>
+
+                <form id="purchaseForm" class="purchase-form">
+                    <h3>Completa tu compra</h3>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">Nombre *</label>
+                            <input type="text" id="firstName" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Apellido *</label>
+                            <input type="text" id="lastName" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico *</label>
+                        <input type="email" id="email" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">WhatsApp *</label>
+                        <input type="tel" id="phone" placeholder="+51 999 999 999" required>
+                    </div>
+
+                    <div class="payment-section">
+                        <h4>Método de pago</h4>
+                        
+                        <div class="payment-methods">
+                            <label class="payment-method" for="yapeMethod">
+                                <input type="radio" name="paymentMethod" value="yape" id="yapeMethod" checked>
+                                <div class="payment-method-icon">📱</div>
+                                <div class="payment-method-info">
+                                    <div class="payment-method-name">Yape</div>
+                                    <div class="payment-method-desc">Inmediato</div>
+                                </div>
+                            </label>
+
+                            <label class="payment-method" for="plinMethod">
+                                <input type="radio" name="paymentMethod" value="plin" id="plinMethod">
+                                <div class="payment-method-icon">💜</div>
+                                <div class="payment-method-info">
+                                    <div class="payment-method-name">Plin</div>
+                                    <div class="payment-method-desc">BCP</div>
+                                </div>
+                            </label>
+
+                            <label class="payment-method" for="bankMethod">
+                                <input type="radio" name="paymentMethod" value="bank" id="bankMethod">
+                                <div class="payment-method-icon">🏦</div>
+                                <div class="payment-method-info">
+                                    <div class="payment-method-name">Transferencia</div>
+                                    <div class="payment-method-desc">BN</div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="yapeDetails" class="payment-details active">
+                            <div class="account-info">
+                                <h5 style="color: var(--accent-neon); margin-bottom: 15px;">Datos para Yape:</h5>
+                                <div class="account-detail">
+                                    <span>Número:</span>
+                                    <div>
+                                        <strong>912105301</strong>
+                                        <button type="button" class="copy-btn" onclick="copyText('912105301')">Copiar</button>
+                                    </div>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Titular:</span>
+                                    <strong>Neptali Naval Torres</strong>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Monto:</span>
+                                    <strong style="color: #e91e63;">S/ 2.00</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="plinDetails" class="payment-details">
+                            <div class="account-info">
+                                <h5 style="color: #8e24aa; margin-bottom: 15px;">Datos para Plin:</h5>
+                                <div class="account-detail">
+                                    <span>Número:</span>
+                                    <div>
+                                        <strong>912105301</strong>
+                                        <button type="button" class="copy-btn" onclick="copyText('912105301')">Copiar</button>
+                                    </div>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Titular:</span>
+                                    <strong>Neptali Naval Torres</strong>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Monto:</span>
+                                    <strong style="color: #8e24aa;">S/ 2.00</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="bankDetails" class="payment-details">
+                            <div class="account-info">
+                                <h5 style="color: #1976d2; margin-bottom: 15px;">Datos Bancarios BN:</h5>
+                                <div class="account-detail">
+                                    <span>Cuenta:</span>
+                                    <div>
+                                        <strong>04-244-262207</strong>
+                                        <button type="button" class="copy-btn" onclick="copyText('04-244-262207')">Copiar</button>
+                                    </div>
+                                </div>
+                                <div class="account-detail">
+                                    <span>CCI:</span>
+                                    <div>
+                                        <strong>018-244-004244262207-44</strong>
+                                        <button type="button" class="copy-btn" onclick="copyText('018-244-004244262207-44')">Copiar</button>
+                                    </div>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Titular:</span>
+                                    <strong>Jesus Roque Tenorio Chavez</strong>
+                                </div>
+                                <div class="account-detail">
+                                    <span>Monto:</span>
+                                    <strong style="color: #1976d2;">S/ 2.00</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="total-section">
+                        <div class="total-label">Total:</div>
+                        <div class="total-amount">S/ 2.00</div>
+                        <p style="font-size: 0.9em; opacity: 0.9; margin-top: 10px;">
+                            Pago único - Acceso de por vida
+                        </p>
+                    </div>
+
+                    <div class="guarantee">
+                        🛡️ Garantía de satisfacción - Acceso inmediato después del pago
+                    </div>
+
+                    <button type="submit" class="buy-btn">Confirmar Compra</button>
+
+                    <p style="font-size: 0.8em; color: rgba(255,255,255,0.7); text-align: center; margin-top: 15px;">
+                        Después del pago, envía tu comprobante al WhatsApp para activación inmediata
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirmation-message" id="confirmationMsg">
+        <h3>¡Compra Confirmada!</h3>
+        <p id="confirmText">Gracias por tu compra. Para activar tu acceso, envía tu comprobante de pago al WhatsApp: <strong>+51 983739447</strong></p>
+        <p>Te responderemos en menos de 24 horas con tu acceso completo.</p>
+        <button class="access-btn" onclick="contactWhatsApp()">Enviar Comprobante por WhatsApp</button>
+        <button class="access-btn" onclick="showContent()" style="margin-top: 15px; background: transparent; border: 2px solid white;">Ver Vista Previa del Contenido</button>
+    </div>
+
+    <div class="page" id="content-page">
+        <div class="content-header">
+            <h1>Santa Cruz</h1>
+            <p class="subtitle">Descubre los centros Turísticos de la provincia de Santa Cruz</p>
+        </div>
+
+        <div class="mobile-nav">
+            <a href="#" class="nav-item active" onclick="showSection('inicio')">Inicio</a>
+            <a href="#" class="nav-item" onclick="showSection('lugares')">Lugares</a>
+            <a href="#" class="nav-item" onclick="showSection('actividades')">Actividades</a>
+            <a href="#" class="nav-item" onclick="showSection('contacto')">Contacto</a>
+            <a href="#" class="nav-item" onclick="showSection('encuesta')">Encuesta</a>
+        </div>
+
+        <div id="inicio" class="content-section">
+            <div class="mobile-hero">
+                <h2>Santa Cruz Te Espera</h2>
+                <div style="position: relative; width: 100%; min-height: 220px;">
+                    <img src="s.jpg" alt="" style="width:100%; height:220px; object-fit:cover; border-radius:18px; display:block; position:absolute; top:0; left:0; width:100%; height:100%; z-index:0;">
+                    <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,rgba(17,153,142,0.15),rgba(56,239,125,0.15)); border-radius:18px; z-index:1;"></div>
+                </div>
+                <p>Descubre la magia de la provincia de <strong>Santa Cruz, Cajamarca</strong>, un destino que te invita a vivir una aventura inigualable.</p>
+            </div>
+        </div>
+
+        <div id="lugares" class="content-section" style="display: none;">
+            <h2 class="section-title">Nuestros Destinos</h2>
+            
+            <div class="gallery">
+                <div class="card">           
+                    <img src="sa.jpg" alt="Plaza de Armas">
+                    <h1>Plaza de Armas de Santa Cruz</h1>
+                    <p>El corazón histórico y cultural de nuestra provincia.</p>
+                    <img src="santa cruz.jpg" alt="Plaza de Armas">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/HAJrsXEuPu7rtSvH7" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="coturumis.jpg" alt="Mirador Cotorumi">
+                    <h1>Mirador Cotorumi - Cristo Redentor-Santa Cruz</h1>
+                    <p>Vistas espectaculares de todo el paisaje y la provincia de Santa Cruz con la imponente figura del Cristo Redentor.</p>
+                    <img src="cotorumi2.jpg" alt="Roca León">
+                    <p>Roca en forma de león cerca del mirador.</p>
+                    <img src="co.jpg" alt="Vista Cotorumi">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/YS5RnxHsUX2KnsFSA" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="cerro tren.jpg" alt="Cerro Tren">
+                    <h1>Mirador Cerro Tren-Santa cruz</h1>
+                    <p>Formaciones rocosas que asemejan un tren con piedras de figuras ancestrales y tinen formas impresinantes.</p>
+                    <img src="tre.jpg" alt="Cerro Tren Vista">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/imeTEWy4fpubtj7p6" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="chancay baños.jpg" alt="Baños Termales">
+                    <h3>Baños Termales de Chancay Baños</h3>
+                    <p>Es un manantial que fluye del subsuelo del cerro Chancay Baños, a 2,200 msnm. El lugar tiene origen terroso, accidentado, son aguas termales naturales con propiedades curativas.</p>
+                    <img src="plaza de arm b.jpg" alt="Plaza Baños">
+                    <p>Obseramos las aguas cristalinas de las piscinas</p>
+                    <img src="pissinas.jpg" alt="Piscinas">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/dp1ZmYq1ss2CTvJN7" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="poro poro.jpg" alt="Poro Poro">
+                    <h3>Centro Arqueológico Poro Poro</h3>
+                    <p>Sitio arqueológico que tiene grandes piedras talladas, sección en la cual se evidencia notoria rusticidad en el aspecto de ángulos y superficies.</p>
+                    <img src="poro poro 2.jpg" alt="Poro Poro 2">
+                    <img src="poro poro 3.jpg" alt="Poro Poro 3">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/Y4ahcDHmLyxyHW29A" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="catarata del apto.jpg" alt="Cascada El Apto">
+                    <h1>Cascada El Apto</h1>
+                    <p>Espectáculo natural impresionante Enorme desnivel en el curso del río San Lorenzo con una caída de agua desde grandes alturas.</p>
+                    <img src="catarata del apto 2.jpg" alt="Cascada El Apto 2">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/FXSkFnN42nnYVxqZ9" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="piedra.jpg" alt="Piedra Chamana">
+                    <h1>Bosque Petrificado Piedra Chamana-Sexi</h1>
+                    <p>El bosque petrificado tiene troncos del arboles fosilizados revelen los secretos de un bosque tropical de la tierra baja que crecía aqui hace 39 millones de años. Visitantes al sitio pueden caminar entre los restos del bosque antiguo mientras disfrutan de una vista panorámica de los Andes circundantes.</p>
+                    <img src="piedra chamana.jpg" alt="Piedra Chamana 2">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/4QviMmJGnYENCNye6" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="udima b.jpg" alt="Udima">
+                    <h1>Zona Reservada de Udima</h1>
+                    <p>los bosques nublados de Udima ofrecen un paisaje donde la bruma acompaña cada jornada. Entre senderos verdes y quebradas húmedas, la tranquilidad de este pueblo andino recibe al viajero con una atmósfera única en el norte del Perú.
+
+Udima no se revela de inmediato: sus paisajes, su gente y sus sabores aparecen poco a poco, como un telón que se abre entre la niebla. En este artículo descubrirás por qué este destino, aún alejado de las rutas más transitadas, guarda una esencia que lo convierte en un verdadero refugio natural y cultural.</p>
+                    <img src="catarata udima.jpg" alt="Catarata Udima">
+                    <p>Único oso de anteojos en extinción de Udima</p>
+                    <img src="oso udima.jpg" alt="Oso Udima">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/NDCYJx1Nd3QU1KyX8" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="ventanillas.jpg" alt="Ventanillas">
+                    <h1>Las Ventanillas-La Barriada Nueva-Santa Cruz</h1>
+                    <p>Un antiguo cementerio preincaico que da una impresionante vista y asombro como fue tallado en roca .</p>
+                    <img src="ventanillas 2.jpg" alt="Ventanillas 2">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/z8GYu6JrAZsQN3wU8" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="grutas.jpeg" alt="Grutas">
+                    <h1>Grutas de Ushcupishgo-Ninabamba</h1>
+                    <p>Esta gruta muestra dos entradas, es la más grande de la zona con veinte metros aproximados de diámetro, La segunda con doce metros de diámetro; estas se forman por la unión de dos ríos Polulo y Samana que se unen a unos 350 metros de la gruta que muestra dos entradas.</p>
+                    <img src="us.jpg" alt="Grutas 2">
+                    <img src="ushc.jpg" alt="Grutas 3">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/cVc89qSzLo6LiNjn9" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="chancay r.jpg" alt="Tragadero">
+                    <h1>Tragadero del Río Chancay-Ninabamba</h1>
+                    <p>Este asombroso punto marca el renacer del intrincado sistema subterráneo del Río Chancay, que culmina abruptamente al pie de una impresionante cascada de 8 metros de altura.</p>
+                    <img src="chancay r2.jpg" alt="Tragadero 2">
+                    <img src="chancay r3.jpg" alt="Tragadero 3">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/Bxcg6GbqAy1MQTqf9" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="cristo red.jpg" alt="Cristo Uticyacu">
+                    <h1>Cristo Redentor de Uticyacu</h1>
+                    <p>Imponente vista del Cristo Redentor en Uticyacu que ofrece vistas panorámicas de los paisajes circundantes. Se trata de un monumento que simboliza la fe en la región y es uno de los atractivos locales para los visitantes. .</p>
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/T5frbmjPFJmeEEFw9" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="loro.jpg" alt="Peña de los Loros">
+                    <h1> Represa-catarata Peña de los Loros-Santa Cuz</h1>
+                    <p> Una Catarata que tiene impresionante vista y adrenalina, que el agua agua cae desde gran altura aproximadamente 30 a 50 metros .</p>
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/T5uUPqe2oxM8XVrB8" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="cascada M.jpg" alt="Cascada Mitopampa">
+                    <h1>Cascada de Mitopampa</h1>
+                    <p>Agua cristalina y natural en Santa Cruz.</p>
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/YvjWpCHQyMSd2uPx7" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="laguna 1.jpg" alt="Laguna Santa Lucía">
+                    <h1>Laguna Santa Lucía-Ninabamba</h1>
+                    <p>Una laguna impresionante de color verde y de gran profundidad que se cuenta historias asombrosas de dicha laguna en Ninabamba.</p>
+                    <img src="laguna santa lucía.jpg" alt="Laguna Santa Lucía 2">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/qidoXsDQW5hpQfw68" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="mirador el abilan ninabamba.jpg" alt="Mirador El Gavilán">
+                    <h1>Mirador El Gavilán</h1>
+                    <p>Una estupenda vista desde lo alto de los caseríos en Ninabamba y el impresinante rio y un calido aire que recorre .</p>
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/sEjddJ3KzF87Bd1q7" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="chorro blanco de.jpg" alt="Chorro Blanco">
+                    <h1>Chorro Blanco - Pulan</h1>
+                    <p>Una vista impresonante de las aguas cristalinas con una caída impresionante desde lo alto .</p>
+                    <img src="chorro blanco de p.jpg" alt="Chorro Blanco 2">
+                    <div style="text-align:center; margin-top:10px;">
+                        <a href="https://maps.app.goo.gl/QXCzTAvEihGCxP2C8" target="_blank" class="buy-btn" style="width:auto; display:inline-block; padding:10px 24px; font-size:1em; margin-top:8px;">
+                            📍 Ver ubicación
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="actividades" class="content-section" style="display: none;">
+            <section class="activities-section">
+                <h2 class="section-title">Actividades Destacadas</h2>
+                <ul class="activities-list">
+                    <li class="activity-item">
+                        <h4>Senderismo Guiado</h4>
+                        <p>Explora senderos espectaculares con guías expertos locales.</p>
+                    </li>
+                    <li class="activity-item">
+                        <h4>Tours Culturales</h4>
+                        <p>Sumérgete en la rica historia visitando sitios arqueológicos.</p>
+                    </li>
+                    <li class="activity-item">
+                        <h4>Observación Nocturna</h4>
+                        <p>Experiencia astronómica bajo las estrellas.</p>
+                    </li>
+                    <li class="activity-item">
+                        <h4>Talleres Culturales</h4>
+                        <p>Aprende artesanías, cocina y música folclórica.</p>
+                    </li>
+                    <li class="activity-item">
+                        <h4>Experiencias Termales</h4>
+                        <p>Relájate en aguas termales naturales.</p>
+                    </li>
+                    <li class="activity-item">
+                        <h4>Turismo Educativo</h4>
+                        <p>Programas especiales para estudiantes.</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <div id="contacto" class="content-section" style="display: none;">
+            <footer>
+                <h3>Contáctanos</h3>
+                <div class="social-icons">
+                    <a href="https://wa.me/51983739447" target="_blank" class="social-icon whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.instagram.com/p/DOXIgsAkYBl/?igsh=N2RvMHNzaTRvcnE2" target="_blank" class="social-icon instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61580474814657" target="_blank" class="social-icon facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@santacruztours" target="_blank" class="social-icon tiktok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                <p>📍 Santa Cruz, Cajamarca</p>
+                <p>📞 +51 983739447</p>
+                <p>✉️ denisnnoe@gmail.com</p>
+                <p><strong>I.E.S.F.T:</strong> "Cirilo Sanchez Cabrejos" - Mitopampa</p>
+            </footer>
+        </div>
+
+        <div id="encuesta" class="content-section" style="display: none;">
+            <div class="activities-section">
+                <h2 class="section-title">Encuesta de Satisfacción</h2>
+                <div class="sales-container" style="max-width: 800px; margin: 0 auto;">
+                    <p style="text-align: center; margin-bottom: 30px; font-size: clamp(1rem, 2.5vw, 1.1rem);">
+                        Tu opinión es muy importante para nosotros. Ayúdanos a mejorar nuestros servicios.
+                    </p>
+                    
+                    <form id="surveyForm" class="purchase-form">
+                        <div class="form-group">
+                            <label for="surveyName">Nombre completo *</label>
+                            <input type="text" id="surveyName" placeholder="Tu nombre completo" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="surveyEmail">Correo electrónico *</label>
+                            <input type="email" id="surveyEmail" placeholder="tu@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="surveyPhone">Teléfono</label>
+                            <input type="tel" id="surveyPhone" placeholder="+51 999 999 999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="visitedPlace">¿Qué lugar visitaste? *</label>
+                            <select id="visitedPlace" required style="color: white;">
+                                <option value="">Selecciona un lugar</option>
+                                <option value="Plaza de Armas">Plaza de Armas de Santa Cruz</option>
+                                <option value="Cotorumi">Mirador Cotorumi</option>
+                                <option value="Cerro Tren">Cerro Tren</option>
+                                <option value="Chancay Baños">Baños Termales Chancay Baños</option>
+                                <option value="Poro Poro">Centro Arqueológico Poro Poro</option>
+                                <option value="Cascada El Apto">Cascada El Apto</option>
+                                <option value="Piedra Chamana">Bosque Petrificado Piedra Chamana</option>
+                                <option value="Udima">Zona Reservada de Udima</option>
+                                <option value="Las Ventanillas">Las Ventanillas</option>
+                                <option value="Grutas Ushcupishgo">Grutas de Ushcupishgo</option>
+                                <option value="Tragadero Río Chancay">Tragadero del Río Chancay</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Calificación general *</label>
+                            <select id="rating" required style="color: white;">
+                                <option value="">Selecciona una calificación</option>
+                                <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                                <option value="4">⭐⭐⭐⭐ Muy bueno</option>
+                                <option value="3">⭐⭐⭐ Bueno</option>
+                                <option value="2">⭐⭐ Regular</option>
+                                <option value="1">⭐ Necesita mejorar</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">¿Cómo fue tu experiencia? *</label>
+                            <textarea id="experience" rows="4" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: clamp(0.9rem, 2vw, 1rem); background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: var(--text-light); font-family: 'Segoe UI', Arial, sans-serif; resize: vertical;" placeholder="Cuéntanos sobre tu experiencia..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="improvements">¿Qué podríamos mejorar?</label>
+                            <textarea id="improvements" rows="3" style="width: 100%; padding: 14px 16px; border: 2px solid rgba(255,255,255,0.3); border-radius: 12px; font-size: clamp(0.9rem, 2vw, 1rem); background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); color: var(--text-light); font-family: 'Segoe UI', Arial, sans-serif; resize: vertical;" placeholder="Sugerencias de mejora..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recommend">¿Recomendarías este lugar? *</label>
+                            <select id="recommend" required style="color: white;">
+                                <option value="">Selecciona una opción</option>
+                                <option value="Si, definitivamente">Sí, definitivamente</option>
+                                <option value="Probablemente si">Probablemente sí</option>
+                                <option value="No estoy seguro">No estoy seguro</option>
+                                <option value="Probablemente no">Probablemente no</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="buy-btn">
+                            Enviar Encuesta
+                        </button>
+                    </form>
+
+                    <div id="surveySuccess" style="display: none; text-align: center; padding: 40px; background: var(--emerald-gradient); border-radius: 20px; margin-top: 20px;">
+                        <h3 style="font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 15px;">¡Gracias por tu opinión!</h3>
+                        <p style="font-size: clamp(1rem, 2.5vw, 1.1rem);">Tu encuesta ha sido enviada exitosamente. Valoramos mucho tu feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.payment-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                const method = this.value;
+                document.getElementById(method + 'Details').classList.add('active');
+                
+                document.querySelectorAll('.payment-method').forEach(pm => {
+                    pm.classList.remove('active');
+                });
+                this.closest('.payment-method').classList.add('active');
+            });
+        });
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copiado: ' + text);
+            });
+        }
+
+        document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!firstName || !lastName || !email || !phone) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            document.getElementById('confirmText').innerHTML = 
+                `Gracias <strong>${firstName}</strong> por tu compra. Envía tu comprobante al WhatsApp: <strong>+51 983739447</strong> para activación.`;
+            
+            document.getElementById('sales-page').classList.remove('active');
+            document.getElementById('confirmationMsg').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function contactWhatsApp() {
+            const msg = 'Hola, acabo de comprar la Guía Turística de Santa Cruz. Adjunto mi comprobante de pago.';
+            window.open(`https://wa.me/51983739447?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function showContent() {
+            document.getElementById('confirmationMsg').style.display = 'none';
+            document.getElementById('content-page').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            document.getElementById(sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+
+        document.getElementById('email').addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value && !emailRegex.test(this.value)) {
+                this.style.borderColor = '#ff6b6b';
+            } else if (this.value) {
+                this.style.borderColor = '#38ef7d';
+            } else {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            }
+        });
+
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('surveyName').value;
+            const email = document.getElementById('surveyEmail').value;
+            const phone = document.getElementById('surveyPhone').value;
+            const place = document.getElementById('visitedPlace').value;
+            const rating = document.getElementById('rating').value;
+            const experience = document.getElementById('experience').value;
+            const improvements = document.getElementById('improvements').value;
+            const recommend = document.getElementById('recommend').value;
+            
+            const subject = encodeURIComponent('Nueva Encuesta - Guía Turística Santa Cruz');
+            const body = encodeURIComponent(`
+ENCUESTA DE SATISFACCIÓN
+========================
+
+Datos del visitante:
+- Nombre: ${name}
+- Email: ${email}
+- Teléfono: ${phone || 'No proporcionado'}
+
+Información de la visita:
+- Lugar visitado: ${place}
+- Calificación: ${rating} estrellas
+- ¿Recomendaría?: ${recommend}
+
+Experiencia:
+${experience}
+
+Sugerencias de mejora:
+${improvements || 'Ninguna'}
+
+---
+Enviado desde: Guía Turística Santa Cruz
+Fecha: ${new Date().toLocaleString('es-PE')}
+            `);
+            
+            window.location.href = `mailto:denisnnoe@gmail.com?subject=${subject}&body=${body}`;
+            
+            document.getElementById('surveyForm').style.display = 'none';
+            document.getElementById('surveySuccess').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('surveyForm').reset();
+                document.getElementById('surveyForm').style.display = 'block';
+                document.getElementById('surveySuccess').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
